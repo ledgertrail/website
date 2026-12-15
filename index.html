@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerTrail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work-facing landing page for law firms and forensic accountants: an AI product, calm and exact
+   IDEA the AI workspace at work on a production: a highlighter on a bank statement, traced to the schedule row it feeds
+   PICTURE a product window: run status across the top, the statement page and the schedule below, a route joining the marked line to its row
+   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 only as the highlight; night #1a1a19
+   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
+   LAYOUT laptop: title and lead across the top, the product window full width beneath; phone: title, window stacked, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b5b5ae);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;--hiInk:#111;--ok:light-dark(#0f7a3d,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:18px;height:10px;background:var(--hi);border-radius:2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
+nav ul a:hover{color:var(--ink)}
+nav ul a.btn{color:var(--bg);padding:8px 14px}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.85}
+h1{font-weight:500;font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-.025em;margin:0;max-width:14ch;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:16px}
+.kicker i{width:10px;height:10px;border-radius:50%;background:var(--hi);box-shadow:0 0 0 3px color-mix(in srgb,var(--hi) 35%,transparent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+/* the product window */
+.app{border:1px solid var(--line);border-radius:12px;background:var(--plane2);overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg);font-size:14px}
+.bar .dots{display:flex;gap:6px}.bar .dots span{width:10px;height:10px;border-radius:50%;background:var(--plane)}
+.bar b{font-weight:600}
+.bar .live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft)}
+.bar .live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--bg)}
+.stats div{padding:12px 16px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats span{font-size:13px;color:var(--soft)}
+.stats .flag b{background:var(--hi);color:var(--hiInk);display:inline-block;font-size:15px;line-height:1.45;padding:0 6px;border-radius:3px;margin:5px 0 6px}
+.trace{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,9vw,140px);padding:clamp(18px,3vw,32px)}
+.doc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;position:relative;z-index:1}
+.doc .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.doc .hd b{color:var(--ink);font-size:14px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:13.5px;padding:5px 6px;border-radius:3px;font-variant-numeric:tabular-nums}
+.row span:last-child{white-space:nowrap;text-align:right}
+.row.mark{background:var(--hi);color:var(--hiInk);font-weight:600}
+.row.dim{color:var(--soft)}
+.doc .ft{font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);margin-top:6px;padding-top:7px;display:flex;justify-content:space-between;gap:8px}
+.ft .okk{color:var(--ok);font-weight:600}
+.sched .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
+.sched .th{font-size:12.5px;color:var(--soft);font-weight:600}
+.sched .row.mark{outline:2px solid var(--ink);background:transparent;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:3px;background:var(--hi);color:var(--hiInk);font-weight:600}
+.ai-note{margin-top:10px;font-size:13px;border-left:3px solid var(--hi);padding:6px 10px;background:var(--plane2);border-radius:0 4px 4px 0}
+#route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));border-top:1px solid var(--ink);margin-top:34px}
+.facts div{padding:18px 18px 4px 0}
+.facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.facts span{color:var(--soft);font-size:15px}
+.grey{background:var(--plane2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,2.6vw,30px)}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin-bottom:6px}
+.who{font-size:14px;color:var(--soft);margin-bottom:4px}
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.agent{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px}
+.agent .ic{width:40px;height:40px;border-radius:8px;background:var(--plane2);display:grid;place-items:center;margin-bottom:14px}
+.agent .ic svg{width:22px;height:22px}
+.agent p{color:var(--soft);font-size:15px;margin:0}
+.agent .out{margin-top:12px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+/* lifecycle */
+.life{margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs button{flex:1 0 auto;font:inherit;font-weight:600;font-size:15px;padding:14px 18px;min-height:48px;border:0;background:transparent;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hi)}
+.tabs button:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px);background:var(--bg)}
+.panel ul{margin:0;padding-left:20px}.panel li{margin-bottom:8px}
+.panel .who{margin-bottom:8px}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:26px}
+.proof div{padding:20px 20px 6px 0}
+.proof b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.proof span{color:var(--soft);font-size:15px}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.trust div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+.trust p{color:var(--soft);font-size:15px;margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600;border-bottom:1px solid var(--ink)}
+td.p{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+.samplelink{margin:16px 0 0;font-weight:600;font-size:15.5px}
+.samplelink a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:3px;text-underline-offset:5px}
+.samplelink a:hover{background:var(--hi);color:var(--hiInk)}
+.samplelink a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.bound{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.bound ul{list-style:none;padding:0;margin:0}
+.bound li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.bound li b{flex:none;width:22px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{color:var(--soft);margin:10px 0 0}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .lead{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.contact .btn{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.contact .mail{font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em;margin:6px 0 16px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){.agents{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(n+4){display:none}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:6px}.two,.bound,.panel{grid-template-columns:1fr}}
+@media(max-width:600px){nav ul{gap:14px}nav ul li.opt{display:none}.trace{grid-template-columns:1fr;gap:46px}.agents,.trust{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){display:none}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}}
+@media(prefers-reduced-motion:no-preference){#route path.go{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>LedgerTrail</a>
+  <ul><li><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#cpas">For CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
+</div></nav>
+
+<section class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker"><i></i>AI forensic accounting for law firms</div>
+      <h1>AI that traces every dollar to its page.</h1>
+    </div>
+    <div>
+      <p class="lead">LedgerTrail's AI reads the whole production, traces the money across every account and checks every total against the statements. A licensed CPA reviews the work and signs. You get a finished result in days, at a fixed price.</p>
+      <div class="cta"><a class="btn" href="#contact">Request a sample</a><a class="btn ghost" href="#services">See services and fees</a></div>
+      <p class="samplelink"><a href="https://claude.ai/artifact/5QpDLMN8pL6U6WwvmLE5m5" target="_blank" rel="noopener">See a finished sample: a messy production in, a cited schedule out &rarr;</a></p>
+    </div>
+  </div>
+
+  <div class="app" aria-label="Example of the LedgerTrail workspace, built on fictional records">
+    <div class="bar"><div class="dots"><span></span><span></span><span></span></div><b>Matter: Example v. Example</b><span style="color:var(--soft)">Production 3 · 212 pages</span><span class="live"><i></i>Run complete · CPA review next</span></div>
+    <div class="stats">
+      <div><b>212</b><span>pages read</span></div>
+      <div><b>1,486</b><span>transactions extracted</span></div>
+      <div><b>9 of 9</b><span>accounts balance</span></div>
+      <div><b>2 of 2</b><span>independent reads agree</span></div>
+      <div class="flag"><b>3</b><span>items for the CPA</span></div>
+    </div>
+    <div class="trace" id="trace">
+      <div class="doc" id="stmt">
+        <div class="hd"><b>Checking ···4471, March statement</b><span>Page 37 of 212</span></div>
+        <div class="row dim"><span>03/02</span><span>Payroll deposit</span><span>8,412.06</span></div>
+        <div class="row dim"><span>03/05</span><span>Mortgage payment</span><span>−3,980.00</span></div>
+        <div class="row dim"><span>03/09</span><span>Card payment</span><span>−1,276.43</span></div>
+        <div class="row mark" id="src"><span>03/14</span><span>Wire out, related party</span><span>−45,000.00</span></div>
+        <div class="row dim"><span>03/18</span><span>Cash withdrawal</span><span>−9,500.00</span></div>
+        <div class="row dim"><span>03/27</span><span>Transfer from savings</span><span>12,000.00</span></div>
+        <div class="ft"><span>Ending balance 31,204.17</span><span class="okk">Balances tie ✓</span></div>
+      </div>
+      <div class="doc sched" id="sch">
+        <div class="hd"><b>Schedule 3: Transfers over $5,000</b><span>Drafted by AI</span></div>
+        <div class="row th"><span>Item</span><span>Source</span><span>Amount</span></div>
+        <div class="row mark" id="dst"><span>Wire, related party <span class="tag">flag</span></span><span>Stmt p. 37, line 4</span><span>45,000.00</span></div>
+        <div class="row"><span>Transfer from savings</span><span>Stmt p. 37, line 6</span><span>12,000.00</span></div>
+        <div class="row"><span>Cash withdrawal <span class="tag">flag</span></span><span>Stmt p. 37, line 5</span><span>9,500.00</span></div>
+        <div class="row"><span>Wire, title company</span><span>Stmt p. 52, line 2</span><span>7,250.00</span></div>
+        <div class="ft"><span>Total ties to statements</span><span class="okk">73,750.00 ✓</span></div>
+        <div class="ai-note"><b>For the CPA:</b> the 03/14 wire went to an account not in the production. Request statements for it.</div>
+      </div>
+      <svg id="route" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <div class="caption"><span>The AI drafts every schedule with a page reference on each line. Programs check every total. A person decides what it means.</span><span>Example built on fictional records.</span></div>
+
+  <div class="facts">
+    <div><b>5 business days</b><span>Standard delivery. Rush in 2.</span></div>
+    <div><b>Fixed fee</b><span>Quoted before we start. The quote is the price.</span></div>
+    <div><b>CPA-signed</b><span>Finished reports, reviewed and signed by a licensed CPA.</span></div>
+    <div><b>Every page cited</b><span>Nothing has to be taken on trust.</span></div>
+  </div>
+</div></section>
+
+<section class="band grey" id="ai"><div class="wrap">
+  <h2>AI agents built for financial evidence</h2>
+  <p class="lead">Each part of the work has its own AI agent with one job and its own checks. They do the reading, tracing and drafting that used to take a team weeks.</p>
+  <div class="agents">
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><h3>Intake agent</h3><p>Sorts a mixed production by case, account, type and date. Finds duplicates and versions, and lists what is missing.</p><div class="out">Out: a numbered evidence index and a request list</div></div>
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Reading agent</h3><p>Extracts every transaction from statements, scans and photos. Each statement must balance to its own opening and ending figures.</p><div class="out">Out: every transaction, with its page and line</div></div>
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/></svg></div><h3>Tracing agent</h3><p>Follows money between accounts and people. Matches transfers on both sides and flags large, cash and related-party items.</p><div class="out">Out: a money trail and a flag list</div></div>
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></div><h3>Checking</h3><p>The AI never does the arithmetic. Programs compute every total exactly and fail any figure that is not printed on the page it cites.</p><div class="out">Out: a red, yellow or green status for every figure</div></div>
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></div><h3>Drafting agent</h3><p>Drafts schedules, exhibits and report sections in plain language. Every sentence of fact ends with its exhibit and page.</p><div class="out">Out: a draft for the CPA, with exhibits</div></div>
+    <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></div><h3>CPA review sheet</h3><p>One page listing only what needs a professional decision: method choices, open questions and how confident each finding is.</p><div class="out">Out: decisions for the CPA, who signs</div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>One platform across the financial side of a case</h2>
+  <p class="lead">From the first production to the expert report, the same records and the same page references carry through.</p>
+  <div class="life">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel"></div>
+  </div>
+</div></section>
+
+<section class="band grey"><div class="wrap">
+  <h2>Tested before it touches your matter</h2>
+  <p class="lead">We test the AI and its checks on synthetic cases built to look like real productions, with errors planted on purpose. Every change runs the full set again.</p>
+  <div class="proof">
+    <div><b>34 of 34</b><span>planted errors caught by the checks in our main test case</span></div>
+    <div><b>4 of 4</b><span>planted disclosure problems found, with both decoys left alone</span></div>
+    <div><b>200</b><span>random test cases run on every change</span></div>
+  </div>
+  <p class="note">Results on fictional test data. We will share the method and a sample on request.</p>
+</div></section>
+
+<section class="band" id="trust"><div class="wrap">
+  <h2>Built so every answer can be checked</h2>
+  <p class="lead">An AI result is only useful in a case if someone else can test it. Everything we deliver is built for that.</p>
+  <div class="trust">
+    <div><h3>Line-level citations</h3><p>Every figure and every sentence of fact points to the page it came from.</p></div>
+    <div><h3>Two independent runs</h3><p>Two AI runs work the same records without seeing each other. Every difference is closed against the source.</p></div>
+    <div><h3>Exact arithmetic</h3><p>Totals are computed by programs, to the cent, never estimated by the AI.</p></div>
+    <div><h3>CPA review and signature</h3><p>A licensed CPA reviews the findings, records how confident each one is, and signs.</p></div>
+    <div><h3>A complete audit trail</h3><p>Every AI step is logged with its model and instructions, in a record that shows any later change.</p></div>
+    <div><h3>Your data stays yours</h3><p>NDA before any record arrives. Business-grade AI that does not keep or train on your data. Each matter kept apart.</p></div>
+  </div>
+</div></section>
+
+<section class="band grey"><div class="wrap">
+  <h2>Two kinds of clients, one standard of proof</h2>
+  <p class="lead" style="margin-bottom:26px">The slow part of a financial case is the paper. Our AI takes that part, so the people who give advice and opinions spend their time on judgment.</p>
+  <div class="two">
+    <div class="card">
+      <div class="who">For law firms</div>
+      <h3>A finished result, not a pile of work</h3>
+      <p>Send the production as it came: scans, photos, mixed folders. You get back what the case needs, from organized schedules to a report signed by a licensed CPA, at a price set before we start.</p>
+      <ul><li>CPA-signed forensic reports and early case assessments</li><li>Financial disclosure schedules for family law</li><li>Statement schedules, money trails and evidence indexes</li></ul>
+    </div>
+    <div class="card" id="cpas">
+      <div class="who">For forensic accountants and CPA firms</div>
+      <h3>AI does the labor. You keep the judgment.</h3>
+      <p>Our AI prepares the groundwork for your engagement. You review it, decide, and sign. Your name, your opinion, your client; we work as your back office.</p>
+      <ul><li>Extraction and reconciliation of statements</li><li>Transaction tracing tables and draft exhibits</li><li>A one-page review sheet listing what needs your decision</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Two services, one fixed price</h2>
+  <p class="lead">Choose the finished, signed result, or just the organized records. The fee depends on the volume of records. We quote within one business day, before any work begins.</p>
+  <div class="two" style="margin-top:22px">
+    <div class="card"><div class="who">Service 1</div><h3>Signed results <span class="tag">CPA-signed</span></h3><p>A finished assessment or forensic report: our AI prepares the work, a licensed CPA reviews it, forms the opinion and signs. You receive the result, ready to use.</p></div>
+    <div class="card"><div class="who">Service 2</div><h3>Records prep</h3><p>Organized, reconciled records for your team or your own expert: schedules, money trails and indexes, every figure tied to its page. No opinion, lower cost, fastest turnaround.</p></div>
+  </div>
+  <h3 style="margin:34px 0 4px">Service 1: Signed results</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Service</th><th>What you get</th><th>Delivery</th><th>Fee</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Service"><b>Early case assessment</b></td><td data-l="You get">A short memo at the start of a case: the items that matter ranked, preliminary amounts with their pages, records to request, and a fixed quote for a full report</td><td data-l="Delivery">5 business days</td><td class="p" data-l="Fee">from $3,500</td></tr>
+      <tr><td data-l="Service"><b>Forensic report</b></td><td data-l="You get">The full report with schedules and exhibits: tracing, income and asset analysis, damages. Prepared with AI, reviewed and signed by a licensed CPA who can testify</td><td data-l="Delivery">Agreed per matter</td><td class="p" data-l="Fee">Fixed, quoted per matter</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin:34px 0 4px">Service 2: Records prep</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Service</th><th>What you get</th><th>Delivery</th><th>Fee</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Service"><b>Disclosure prep</b></td><td data-l="You get">Assets, debts, income and expenses taken from the records and laid out to match the FL-142 and FL-150, with the source of every figure</td><td data-l="Delivery">5 business days</td><td class="p" data-l="Fee">$1,500–2,500</td></tr>
+      <tr><td data-l="Service"><b>Statement schedule and money trail</b></td><td data-l="You get">Every transaction in one sortable spreadsheet; large transfers, cash and related-party payments flagged; each line linked to its page</td><td data-l="Delivery">5 business days</td><td class="p" data-l="Fee">$2,000–3,000</td></tr>
+      <tr><td data-l="Service"><b>Evidence index</b></td><td data-l="You get">Documents sorted by type, date and version, duplicates removed, a numbered index and a list of what looks missing</td><td data-l="Delivery">5 business days</td><td class="p" data-l="Fee">$1,500–2,500</td></tr>
+      <tr><td data-l="Service"><b>CPA back-office support</b></td><td data-l="You get">Groundwork for a forensic engagement you lead: reconciled data, tracing tables, draft exhibits and a review sheet</td><td data-l="Delivery">Agreed per matter</td><td class="p" data-l="Fee">Quoted per matter</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Rush delivery in 2 business days: +50%. One round of questions or changes is included. Errors on our side are fixed at no charge.</p>
+  <p class="samplelink"><a href="https://claude.ai/artifact/5QpDLMN8pL6U6WwvmLE5m5" target="_blank" rel="noopener">See what a $2,000 statement schedule and money trail looks like: the files as received, and what we delivered (fictional) &rarr;</a></p>
+</div></section>
+
+<section class="band grey"><div class="wrap bound">
+  <div>
+    <h2>Who does what</h2>
+    <p class="lead">AI does the reading, the tracing, the checking and the first draft. Every opinion is given and signed by a licensed CPA.</p>
+  </div>
+  <div>
+    <ul>
+      <li><b>✓</b><span>LedgerTrail AI: extract, organize, reconcile, trace and index the records, and draft schedules and exhibits</span></li>
+      <li><b>✓</b><span>Licensed CPA: review the work, form the opinion, sign the report, and testify if needed</span></li>
+      <li><b>✓</b><span>Every figure in the report cites the page it came from</span></li>
+      <li><b>✕</b><span>No conclusions about intent or fraud; that is for counsel and the court</span></li>
+      <li><b>✕</b><span>No fees tied to the outcome of the case</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap two">
+  <div>
+    <h2>Questions attorneys ask</h2>
+    <p class="lead">Confidentiality comes first. We sign an NDA before any record arrives.</p>
+  </div>
+  <div>
+    <details open><summary>Does the AI make things up?</summary><p>It can, which is why nothing it writes is taken on its word. Every figure must be printed on the page it cites, every total is recomputed by a program, two independent runs are compared, and a licensed CPA reviews the result. A figure that fails any check does not go out.</p></details>
+    <details><summary>How is client data protected?</summary><p>Records are used only for your matter, processed on business-grade AI services that do not keep the data or train on it, and returned or deleted when the matter ends. Each matter is kept separate from every other.</p></details>
+    <details><summary>Can the report be used in court?</summary><p>Signed reports are issued by a licensed CPA who stands behind the work and can testify. Because every figure cites its page and every AI step is logged, the work can be checked by anyone, including the other side's expert.</p></details>
+    <details><summary>What records can you handle?</summary><p>Bank, card and brokerage statements, tax returns, payroll, invoices, receipts, spreadsheets and contracts, in PDF, scan or photo form.</p></details>
+    <details><summary>What if the records are incomplete?</summary><p>We say exactly what is missing (which account, which months) so you can request it, and we mark any schedule that depends on it.</p></details>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap two">
+  <div>
+    <h2>See the AI work on one matter</h2>
+    <p class="lead">Ask for a sample built on fictional records, or send a description of your matter for a fixed quote within one business day.</p>
+  </div>
+  <div>
+    <div class="mail">hello@ledgertrail.ai</div>
+    <a class="btn" href="mailto:hello@ledgertrail.ai?subject=Sample%20request">Request a sample</a>
+    <p class="note" style="color:inherit;opacity:.7">Preview: the email address is a placeholder until the domain is set up.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© 2026 LedgerTrail</span>
+  <span>LedgerTrail is not a CPA firm. Signed reports and opinions are issued by independent licensed CPAs.</span>
+</div></footer>
+
+<script>
+{
+  const STAGES = [
+    {name: "Intake", who: "First production", does: ["Sorts a mixed production into a numbered evidence index", "Finds duplicates, versions and drafts", "Lists missing accounts and months as a request list"], get: "An index counsel can attach to a discovery letter, and a fixed quote for the next step."},
+    {name: "Disclosure", who: "Family law", does: ["Builds asset, debt, income and expense schedules from the records", "Lays them out to match the FL-142 and FL-150", "Compares the other side's disclosures with the records"], get: "Schedules with a source for every figure, and a list of what the other side left out."},
+    {name: "Tracing", who: "Where the money went", does: ["Extracts every transaction from every account", "Matches transfers between accounts on both sides", "Flags large, cash and related-party items"], get: "A money trail and flag list, every line tied to its page."},
+    {name: "Report", who: "Expert work", does: ["Drafts the report, schedules, charts and exhibits", "Checks every amount and every sentence of fact against its page", "Prepares a one-page sheet of decisions for the CPA"], get: "A report reviewed and signed by a licensed CPA, with a full exhibit binder."},
+    {name: "Rebuttal", who: "The other side's expert", does: ["Recomputes the other expert's schedules from the records", "Finds figures that do not tie and assumptions that move the result", "Drafts questions for deposition"], get: "A review the CPA signs, every point tied to a page in the other report or the records."}
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  tabs.innerHTML = STAGES.map((s, i) => `<button role="tab" id="t${i}" aria-selected="${i === 0}" data-i="${i}">${s.name}</button>`).join('');
+  const show = i => {
+    const s = STAGES[i];
+    tabs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', String(j === i)));
+    panel.innerHTML = `<div><div class="who">${s.who}</div><h3>What the AI does</h3><ul>${s.does.map(d => `<li>${d}</li>`).join('')}</ul></div><div><div class="who">&nbsp;</div><h3>What you get</h3><p>${s.get}</p></div>`;
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+  tabs.addEventListener('keydown', e => {
+    const cur = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : STAGES.length - 1)) % STAGES.length; show(n); tabs.children[n].focus(); }
+  });
+  show(0);
+
+  const box = document.getElementById('trace'), svg = document.getElementById('route');
+  const src = document.getElementById('src'), dst = document.getElementById('dst');
+  const draw = () => {
+    const b = box.getBoundingClientRect(), s = src.getBoundingClientRect(), d = dst.getBoundingClientRect();
+    const stacked = s.bottom < d.top || d.bottom < s.top;
+    let x1, y1, x2, y2, path;
+    if (!stacked || Math.abs(s.left - d.left) > 40) {
+      x1 = s.right - b.left; y1 = s.top + s.height / 2 - b.top; x2 = d.left - b.left; y2 = d.top + d.height / 2 - b.top;
+      const m = (x1 + x2) / 2; path = `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`;
+    } else {
+      // stacked (phones): run down the right-hand margin so the line never crosses text
+      x1 = s.right - b.left; y1 = s.top + s.height / 2 - b.top; x2 = d.right - b.left; y2 = d.top + d.height / 2 - b.top;
+      const gx = b.width - 8, r = 8;
+      path = `M${x1},${y1} L${gx - r},${y1} Q${gx},${y1} ${gx},${y1 + r} L${gx},${y2 - r} Q${gx},${y2} ${gx - r},${y2} L${x2},${y2}`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    svg.innerHTML = `<path class="go" d="${path}" fill="none" stroke="currentColor" stroke-width="2"/>` +
+      `<circle cx="${x1}" cy="${y1}" r="5" fill="#ffe600" stroke="currentColor" stroke-width="2"/>` +
+      `<circle cx="${x2}" cy="${y2}" r="5" fill="currentColor"/>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(box);
+  window.addEventListener('load', draw);
+}
+</script>
+</body>
+</html>
