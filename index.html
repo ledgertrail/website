@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -138,7 +139,7 @@ footer{font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:960px){.agents{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(n+4){display:none}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:6px}.two,.bound,.panel{grid-template-columns:1fr}}
-@media(max-width:600px){nav ul{gap:14px}nav ul li.opt{display:none}.trace{grid-template-columns:1fr;gap:46px}.agents,.trust{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){display:none}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}}
+@media(max-width:600px){html{scroll-padding-top:150px}nav ul{gap:8px 14px}nav ul li.opt{display:none}.trace{grid-template-columns:1fr;gap:46px}.agents,.trust{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){display:none}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}}
 /* compliance */
 .law{background:#111;color:#f1f1ee;--ink:#f1f1ee;--soft:#b5b5ae;--line:#3a3a37;border-block:1px solid #3a3a37}
 .law table{margin-top:26px;table-layout:fixed}
@@ -155,7 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>LedgerTrail</a>
-  <ul><li><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
+  <ul><li class="opt"><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#lawfirms">For law firms</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
 </div></nav>
 
 <section class="band" id="top"><div class="wrap">
@@ -287,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>The bridge between law firms and forensic CPAs</h2>
   <p class="lead" style="margin-bottom:26px">Law firms need a forensic expert and a finished result. Forensic CPAs need good matters without weeks of paperwork. We bring the two together, and our AI does the paper in between.</p>
   <div class="two">
-    <div class="card">
+    <div class="card" id="lawfirms">
       <div class="who">For law firms</div>
       <h3>One call gets you the expert and the result</h3>
       <p>Send the production as it came: scans, photos, mixed folders. We bring an experienced forensic CPA onto the matter and do the groundwork, so you get back what the case needs, from organized schedules to a signed report, at a price set before we start.</p>
