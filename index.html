@@ -132,6 +132,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:960px){.agents{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(n+4){display:none}}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:6px}.two,.bound,.panel{grid-template-columns:1fr}}
 @media(max-width:600px){nav ul{gap:14px}nav ul li.opt{display:none}.trace{grid-template-columns:1fr;gap:46px}.agents,.trust{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){display:none}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}}
+/* compliance */
+.law{background:#111;color:#f1f1ee;--ink:#f1f1ee;--soft:#b5b5ae;--line:#3a3a37;border-block:1px solid #3a3a37}
+.law table{margin-top:26px;table-layout:fixed}
+.law thead th:first-child{width:30%}
+.law .grp th{color:var(--hi);font-size:17px;padding-top:28px;border-bottom:1px solid var(--line)}
+.law .moving{border-left:4px solid var(--hi);padding:4px 0 4px 16px;margin:22px 0 0;max-width:68ch;font-size:17px}
+.law .moving b{display:block;color:var(--hi);margin-bottom:4px}
+.law .cite{display:block;color:var(--soft);font-size:13.5px;margin-top:3px}
+@media(max-width:600px){.law thead{display:none}.law .grp{display:block;border:0;padding:0}.law .grp th{display:block;padding:20px 0 6px}.law .stack td{display:block;padding:5px 0}.law .stack td::before{display:block}.law .stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:no-preference){#route path.go{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
 </style>
 </head>
@@ -139,7 +148,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>LedgerTrail</a>
-  <ul><li><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
+  <ul><li><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
 </div></nav>
 
 <section class="band" id="top"><div class="wrap">
@@ -242,6 +251,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div><h3>A complete audit trail</h3><p>Every AI step is logged with its model and instructions, in a record that shows any later change.</p></div>
     <div><h3>Your data stays yours</h3><p>NDA before any record arrives. Business-grade AI that does not keep or train on your data. Each matter kept apart.</p></div>
   </div>
+</div></section>
+
+<section class="band law" id="compliance"><div class="wrap">
+  <h2>Compliance: the rules we build around</h2>
+  <p class="lead">A forensic report has to hold up when the other side challenges it. These are the main laws, court rulings and professional standards behind how we work, starting in California.</p>
+  <p class="moving"><b>The rules on AI are changing fast, and we update every day.</b> We check for new laws, court rulings and professional standards daily and build them into how we work. This page is a summary and may not show the latest changes. Ask us for the current list.</p>
+  <table class="stack">
+    <thead><tr><th>Rule</th><th>What it says</th><th>What we do</th></tr></thead>
+    <tbody>
+      <tr class="grp"><th colspan="3" scope="colgroup">AI in court</th></tr>
+      <tr><td data-l="Rule"><b>California SB 574</b><span class="cite">Business and Professions Code § 6068.1, from January 1, 2027</span></td><td data-l="What it says">Attorneys who use generative AI must verify its output, protect confidential information and disclose its use to the court.</td><td data-l="What we do">We record what the AI did on each matter and who reviewed it, so counsel has the facts for a disclosure. Every figure is checked against its source page.</td></tr>
+      <tr><td data-l="Rule"><b>Expert AI prompts</b><span class="cite">Conservation Law Foundation v. Shell Oil Co. (D. Conn. May 18, 2026)</span></td><td data-l="What it says">A federal court ordered a party to produce the AI prompts its expert used to prepare a report.</td><td data-l="What we do">We keep every AI prompt and transcript, with a record that shows whether anything was changed.</td></tr>
+      <tr><td data-l="Rule"><b>Federal expert rules</b><span class="cite">Federal Rule of Evidence 702; Federal Rule of Civil Procedure 26(a)(2)(B)</span></td><td data-l="What it says">Expert testimony must rest on sufficient facts and reliable methods. A retained expert's report must give the basis for each opinion and the facts considered.</td><td data-l="What we do">Every figure cites its page and every total can be recomputed. The CPA chooses the method and forms the opinion.</td></tr>
+      <tr class="grp"><th colspan="3" scope="colgroup">Confidentiality</th></tr>
+      <tr><td data-l="Rule"><b>Client confidentiality</b><span class="cite">California Rule of Professional Conduct 1.6; State Bar guidance on generative AI (2026)</span></td><td data-l="What it says">Attorneys must protect client information, including what is entered into an AI tool.</td><td data-l="What we do">NDA before any record arrives. Our AI services do not keep the records or train on them. Each matter is kept apart.</td></tr>
+      <tr><td data-l="Rule"><b>Attorney work product</b><span class="cite">California Code of Civil Procedure § 2018.030</span></td><td data-l="What it says">Limits when an attorney's work product can be obtained by the other side.</td><td data-l="What we do">On matters headed to court, the CPA is retained through counsel, and our groundwork is done at counsel's direction.</td></tr>
+      <tr class="grp"><th colspan="3" scope="colgroup">Fees and independence</th></tr>
+      <tr><td data-l="Rule"><b>Attorney fees and referrals</b><span class="cite">California Rules of Professional Conduct 5.4 and 7.2(b)</span></td><td data-l="What it says">Attorneys may not share legal fees with nonlawyers or, with limited exceptions, pay for being recommended.</td><td data-l="What we do">We take no share of attorney fees and no referral fees. We charge only for our own work, at a fixed price.</td></tr>
+      <tr><td data-l="Rule"><b>CPA referral fees</b><span class="cite">California Business and Professions Code § 5061</span></td><td data-l="What it says">CPAs may not pay to obtain a client or accept a fee for a referral, with limited exceptions.</td><td data-l="What we do">CPAs pay us nothing for a matter we bring. They set and keep their own fees.</td></tr>
+      <tr><td data-l="Rule"><b>Payment tied to the outcome</b><span class="cite">California Rule of Professional Conduct 3.4(d); AICPA Statement on Standards for Forensic Services No. 1</span></td><td data-l="What it says">A witness may not be paid based on the testimony or the result. The CPA standard also restricts contingent fees and bars opinions that fraud occurred.</td><td data-l="What we do">Our fee never depends on the result. We draw no conclusions about fraud or intent.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">This page was last updated December 26, 2026. These are short summaries, not legal advice, and rules differ by court and state. Counsel decides what applies to each matter.</p>
 </div></section>
 
 <section class="band grey"><div class="wrap">
