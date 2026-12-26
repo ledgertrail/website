@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerTrail sample: before and after</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a sample handed to an attorney: plain, exact, nothing oversold
+   IDEA the same production twice: the pile as it arrived, and the organized result beside it
+   PICTURE left column grey and untidy (scans, a photo, warning tags), right column white and ruled, yellow only on flags
+   COLOUR white, ink #111, concrete #efefec, highlighter #ffe600; night #1a1a19
+   TYPE Hanken Grotesk
+   LAYOUT laptop: two columns before | after; phone: before, then after */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#55554f,#b5b5ae);--plane:light-dark(#efefec,#232321);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;--hiInk:#111;--ok:light-dark(#0f7a3d,#5fd18f);--warn:light-dark(#9a3b00,#ffb37a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.05;letter-spacing:-.025em;margin:0 0 14px;max-width:18ch;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--soft);max-width:66ch}
+.kick{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px;margin-bottom:14px}
+.kick i{width:18px;height:10px;border-radius:2px;background:var(--hi)}
+.fict{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--ink);border-radius:4px;padding:2px 8px;margin-left:6px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:26px}
+.side{padding:clamp(18px,2.6vw,30px)}
+.before{background:var(--plane)}
+.after{background:var(--bg);border-left:1px solid var(--line)}
+.label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.files{list-style:none;margin:14px 0 0;padding:0;font-size:14.5px}
+.files li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.files code{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.t{flex:none;font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.thumbs figure{margin:0}
+.thumbs img{width:100%;height:190px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;display:block}
+.thumbs figcaption{font-size:12.5px;color:var(--soft);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin:14px 0 6px}
+.stats div{padding:12px 12px 6px 0}
+.stats b{display:block;font-size:clamp(24px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.stats span{font-size:13.5px;color:var(--soft)}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.out{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.out b{display:block;font-size:15px}
+.out span{font-size:13.5px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--soft);border-bottom:1px solid var(--ink)}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.c{white-space:nowrap;font-size:12.5px}
+.flag{background:var(--hi);color:var(--hiInk);font-weight:600;font-size:12px;padding:1px 6px;border-radius:3px;white-space:nowrap}
+.caught{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:20px}
+.caught div{border-top:2px solid var(--ink);padding-top:10px}
+.caught p{color:var(--soft);font-size:15px;margin:0}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:18px}
+.dl a{display:block;border:1px solid var(--ink);border-radius:8px;padding:14px 16px;text-decoration:none;color:inherit}
+.dl a:hover{background:var(--plane)}
+.dl a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.dl b{display:block}
+.dl span{font-size:14px;color:var(--soft)}
+.grey{background:var(--plane)}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fee ul{list-style:none;padding:0;margin:0}
+.fee li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fee li.tot{border-bottom:2px solid var(--ink);font-weight:700;font-size:18px}
+.note{font-size:14px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.ba,.fee{grid-template-columns:1fr}.after{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:520px){.outs,.thumbs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.thumbs img{height:150px}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+  <div class="kick"><i></i>LedgerTrail sample · Records prep <span class="fict">Fictional</span></div>
+  <h1>What you send us, and what you get back</h1>
+  <p class="lead">One production from a fictional divorce, <i>In re Marriage of Whitlock</i>, exactly as an attorney might receive it, and the statement schedule and money trail made from it. Every name, bank, account and amount is invented.</p>
+
+  <div class="ba">
+    <div class="side before">
+      <div class="label">Before: the production as received</div>
+      <h3>12 files, 20 pages, no order</h3>
+      <p class="note" style="margin:0">Three accounts, January to June 2026. Someone would have to type about 200 transactions by hand.</p>
+      <ul class="files">
+        <li><code>scan_0412.pdf</code><span class="t">scanned, 3 months in one file</span></li>
+        <li><code>Coastline 4471 Apr.pdf</code><span class="t"></span></li>
+        <li><code>stmt_May.pdf</code><span class="t"></span></li>
+        <li><code>stmt_May (1).pdf</code><span class="t">duplicate</span></li>
+        <li><code>4471-June-2026.pdf</code><span class="t"></span></li>
+        <li><code>savings jan feb.pdf</code><span class="t">2 months in one file</span></li>
+        <li><code>IMG_2210.jpg</code><span class="t">phone photo</span></li>
+        <li><code>x9120_2026-05.pdf</code><span class="t"></span></li>
+        <li><code>x9120_2026-06.pdf</code><span class="t">March is missing</span></li>
+        <li><code>Meridian_Jan-Jun.pdf</code><span class="t">months out of order</span></li>
+        <li><code>untitled.pdf</code><span class="t">not a statement</span></li>
+        <li><code>scan_0413.pdf</code><span class="t">blank page</span></li>
+      </ul>
+      <div class="thumbs">
+        <figure><img src="before-scan.png" alt="A scanned checking statement page, slightly tilted and grey"><figcaption>scan_0412.pdf, page 2</figcaption></figure>
+        <figure><img src="before-photo.jpg" alt="A phone photo of a savings statement on a table"><figcaption>IMG_2210.jpg</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="side after">
+      <div class="label">After: what we deliver</div>
+      <h3>One workbook and a two-page summary</h3>
+      <div class="stats">
+        <div><b>213</b><span>transactions, each with its page and line</span></div>
+        <div><b>17 of 17</b><span>statements balance to their own figures</span></div>
+        <div><b>8</b><span>items flagged for counsel</span></div>
+      </div>
+      <div class="outs">
+        <div class="out"><b>Evidence index</b><span>Every file numbered WHT-001 to WHT-012; the duplicate and the blank page set aside</span></div>
+        <div class="out"><b>Transactions</b><span>All three accounts in one sortable sheet, in date order</span></div>
+        <div class="out"><b>Balance check</b><span>Live formulas: opening plus transactions equals ending</span></div>
+        <div class="out"><b>Transfers</b><span>12 of 13 matched on both sides; 1 waits on the missing statement</span></div>
+        <div class="out"><b>Flags</b><span>Related party, cash, a check with no payee, large charges</span></div>
+        <div class="out"><b>Records to request</b><span>5 requests, each saying why and what it would show</span></div>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Flag</th><th>Date</th><th>Description</th><th class="r">Amount</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><span class="flag">Related party</span></td><td class="c">03/14/26</td><td>Wire out, MW Ventures LLC ****8890</td><td class="r">−45,000.00</td><td class="c">WHT-006 p. 3, line 10</td></tr>
+          <tr><td><span class="flag">Related party</span></td><td class="c">06/02/26</td><td>Wire in, MW Ventures LLC</td><td class="r">15,000.00</td><td class="c">WHT-001 p. 1, line 2</td></tr>
+          <tr><td><span class="flag">Cash</span></td><td class="c">02/09/26</td><td>Cash withdrawal, branch 0412</td><td class="r">−9,500.00</td><td class="c">WHT-006 p. 2, line 6</td></tr>
+          <tr><td><span class="flag">Cash</span></td><td class="c">02/23/26</td><td>Cash withdrawal, branch 0412</td><td class="r">−9,000.00</td><td class="c">WHT-006 p. 2, line 15</td></tr>
+          <tr><td><span class="flag">Cash</span></td><td class="c">04/06/26</td><td>Cash withdrawal, branch 0388</td><td class="r">−9,800.00</td><td class="c">WHT-002 p. 1, line 3</td></tr>
+          <tr><td><span class="flag">Check, no image</span></td><td class="c">05/18/26</td><td>Check #1043</td><td class="r">−6,500.00</td><td class="c">WHT-008 p. 1, line 13</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">First 6 of 8 flags. A flag is a fact to follow up, not a finding of wrongdoing.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band grey"><div class="wrap">
+  <h2>What a person typing it up could miss</h2>
+  <div class="caught">
+    <div><h3>A misread figure</h3><p>OCR read a payroll deposit on the scan as "8.412.06". The running balance did not tie, so the line was corrected to 8,412.06 and checked on the page image. The workbook says so on that line.</p></div>
+    <div><h3>A missing month</h3><p>The savings statement for March is not in the production. Its balance moved by 1,054.60 between February and April; only the 1,000.00 transfer from checking can be identified.</p></div>
+    <div><h3>A link across documents</h3><p>The stray "untitled.pdf" is a 2025 tax return listing income from MW Ventures LLC, the company that received the 45,000.00 wire. Its account is not in the production.</p></div>
+    <div><h3>Paper problems</h3><p>An exact duplicate, a file with its months out of order, a blank scan and a phone photo: each is noted in the index, and none is counted twice.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap fee">
+  <div>
+    <h2>What this matter would cost</h2>
+    <p class="lead">Statement schedule and money trail, quoted from the page count before any work starts.</p>
+    <p class="note">The fee depends only on the number of pages. This matter has 20, so it falls in the first tier. Scans, languages and the number of accounts do not change the price.</p>
+  </div>
+  <ul>
+    <li><span>Up to 500 pages</span><span>$1,000</span></li>
+    <li class="tot"><span>Fixed fee</span><span>$1,000</span></li>
+    <li><span>Delivery</span><span>5 business days</span></li>
+  </ul>
+</div></section>
+
+<section class="band grey"><div class="wrap">
+  <h2>Open the files yourself</h2>
+  <p class="lead">Pick any line in the workbook, open the document it names, and count down to the line.</p>
+  <div class="dl">
+    <a href="whitlock-summary-sample.pdf" target="_blank" rel="noopener"><b>After: the summary</b><span>2 pages, PDF</span></a>
+    <a href="whitlock-transactions-sample.csv" target="_blank" rel="noopener"><b>After: all 213 transactions</b><span>The Transactions tab as CSV, opens in Excel</span></a>
+  </div>
+  <p class="note" style="margin-top:12px">The full workbook (7 tabs, with the live balance-check formulas) is sent as an Excel file on request.</p>
+  <h3 style="margin-top:22px">Before: the 12 files as received</h3>
+  <ul class="files" style="columns:2;column-gap:28px"><li><a href="before/4471-June-2026.pdf" target="_blank" rel="noopener"><code>4471-June-2026.pdf</code></a></li><li><a href="before/Coastline%204471%20Apr.pdf" target="_blank" rel="noopener"><code>Coastline 4471 Apr.pdf</code></a></li><li><a href="before/IMG_2210.jpg" target="_blank" rel="noopener"><code>IMG_2210.jpg</code></a></li><li><a href="before/Meridian_Jan-Jun.pdf" target="_blank" rel="noopener"><code>Meridian_Jan-Jun.pdf</code></a></li><li><a href="before/savings%20jan%20feb.pdf" target="_blank" rel="noopener"><code>savings jan feb.pdf</code></a></li><li><a href="before/scan_0412.pdf" target="_blank" rel="noopener"><code>scan_0412.pdf</code></a></li><li><a href="before/scan_0413.pdf" target="_blank" rel="noopener"><code>scan_0413.pdf</code></a></li><li><a href="before/stmt_May%20%281%29.pdf" target="_blank" rel="noopener"><code>stmt_May (1).pdf</code></a></li><li><a href="before/stmt_May.pdf" target="_blank" rel="noopener"><code>stmt_May.pdf</code></a></li><li><a href="before/untitled.pdf" target="_blank" rel="noopener"><code>untitled.pdf</code></a></li><li><a href="before/x9120_2026-05.pdf" target="_blank" rel="noopener"><code>x9120_2026-05.pdf</code></a></li><li><a href="before/x9120_2026-06.pdf" target="_blank" rel="noopener"><code>x9120_2026-06.pdf</code></a></li></ul>
+  <p class="note" style="margin-top:18px">How this sample was made: we wrote the fictional records and kept an answer key. The workbook was then built from the 12 files alone, with our reading tools (text layer and OCR) and program checks, and compared with the key: 213 of 213 transactions read, 8 of 8 planted items flagged, the missing month and the duplicate found. Records prep organizes the records and gives no opinion.</p>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  Fictional sample by LedgerTrail. LedgerTrail is not a CPA firm. Signed reports and opinions are issued by independent licensed CPAs. Questions: hello@ledgertrail.ai.
+</div></footer>
+</body>
+</html>
