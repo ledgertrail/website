@@ -1,0 +1,25 @@
+# LedgerTrail
+
+> LedgerTrail is an AI forensic accounting firm for law firms and forensic CPAs. Its AI reads bank and financial records, traces the money across accounts and drafts schedules with a page citation on every line; programs check every total. An independent, licensed forensic CPA supervises the work, signs the result and, if needed, testifies. LedgerTrail is not a CPA firm; the CPA's fee is separate.
+
+Each guide is also available as plain Markdown at the .md link below.
+
+## Start here
+
+- [LedgerTrail](https://ledgertrail.ai/): What LedgerTrail does, how the AI works, compliance, services and fees.
+- [Finished sample](https://ledgertrail.ai/sample/): A messy production in, a cited schedule out (fictional records).
+
+## Who we work with
+
+- [Forensic accounting for California family law attorneys](https://ledgertrail.ai/for/family-law/): Tracing, hidden assets, income for support and reimbursement claims, with every figure cited to its page and signed by an independent forensic CPA.
+- [Forensic accounting for business disputes, embezzlement and fraud](https://ledgertrail.ai/for/business-disputes-and-fraud/): Partner disputes, embezzlement, breach of fiduciary duty and economic loss, traced to the page and signed by an independent forensic CPA.
+
+## Guides (California)
+
+- [Hidden assets in a California divorce: how they are found and proved](https://ledgertrail.ai/guides/hidden-assets-california-divorce.md): What California law requires each spouse to disclose, the signs that money is missing, and how a forensic accountant traces it to the page.
+- [Tracing separate and community property in California: the methods and the records](https://ledgertrail.ai/guides/tracing-separate-community-property-california.md): How separate property is traced through commingled accounts, businesses and homes in a California divorce, and what records each method needs.
+- [Embezzlement by an employee or partner in a California business: how the money is traced and proved](https://ledgertrail.ai/guides/embezzlement-small-business-california.md): The warning signs of embezzlement in a small business, the civil and criminal routes in California, and how forensic accounting proves the loss.
+
+## Contact
+
+- hello@ledgertrail.ai
