@@ -14,6 +14,14 @@ Each guide is also available as plain Markdown at the .md link below.
 - [Forensic accounting for California family law attorneys](https://ledgertrail.ai/for/family-law/): Tracing, hidden assets, income for support and reimbursement claims, with every figure cited to its page and signed by an independent forensic CPA.
 - [Forensic accounting for business disputes, embezzlement and fraud](https://ledgertrail.ai/for/business-disputes-and-fraud/): Partner disputes, embezzlement, breach of fiduciary duty and economic loss, traced to the page and signed by an independent forensic CPA.
 
+## California divorce guide (chapters)
+
+- [1. How divorce works in California: the steps, the timeline and where the money questions come in](https://ledgertrail.ai/divorce-guide/california/how-divorce-works.md): Residency, filing, the six-month waiting period, and the points in a California divorce where financial records decide the outcome.
+- [2. California divorce financial disclosures: FL-140, FL-142 and FL-150 explained](https://ledgertrail.ai/divorce-guide/california/financial-disclosures.md): What each spouse must disclose in a California divorce, when, on which forms, and what happens when a disclosure is incomplete.
+- [3. How property is divided in a California divorce: community, separate and mixed property](https://ledgertrail.ai/divorce-guide/california/property-division.md): California's community property rules, how assets are characterized and valued, and the records needed to prove what belongs to whom.
+- [4. Spousal and child support in California: how income is measured](https://ledgertrail.ai/divorce-guide/california/support.md): How California courts set child support and spousal support, what counts as income, and how a business owner's real income is found in the records.
+- [5. High-asset and complex divorces in California: businesses, investments and hidden money](https://ledgertrail.ai/divorce-guide/california/high-asset-divorce.md): What makes a California divorce financially complex, which experts are involved, and how forensic accounting handles businesses, investments and missing money.
+
 ## Guides (California)
 
 - [Hidden assets in a California divorce: how they are found and proved](https://ledgertrail.ai/guides/hidden-assets-california-divorce.md): What California law requires each spouse to disclose, the signs that money is missing, and how a forensic accountant traces it to the page.
