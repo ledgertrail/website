@@ -27,6 +27,11 @@ Each guide is also available as plain Markdown at the .md link below.
 - [Hidden assets in a California divorce: how they are found and proved](https://ledgertrail.ai/guides/hidden-assets-california-divorce.md): What California law requires each spouse to disclose, the signs that money is missing, and how a forensic accountant traces it to the page.
 - [Tracing separate and community property in California: the methods and the records](https://ledgertrail.ai/guides/tracing-separate-community-property-california.md): How separate property is traced through commingled accounts, businesses and homes in a California divorce, and what records each method needs.
 - [Embezzlement by an employee or partner in a California business: how the money is traced and proved](https://ledgertrail.ai/guides/embezzlement-small-business-california.md): The warning signs of embezzlement in a small business, the civil and criminal routes in California, and how forensic accounting proves the loss.
+- [California SB 574: the new AI rules for attorneys, and what to ask your experts](https://ledgertrail.ai/guides/california-sb-574-ai-rules-attorneys-experts.md): From January 1, 2027, California attorneys must verify AI output, protect confidential information and disclose AI use to the court. What that means for forensic accounting work.
+
+## Fees
+
+- [Fee estimator](https://ledgertrail.ai/fees/estimate/): fixed fee by page count; the supervising CPA's fee is separate
 
 ## Contact
 
