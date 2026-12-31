@@ -13,167 +13,209 @@
 <meta property="og:description" content="AI forensic accounting for law firms and forensic CPAs. Every figure cited to its page, for a fixed LedgerTrail fee.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Crect x='6' y='11' width='20' height='10' rx='2' fill='%23ffe600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work-facing landing page for law firms and forensic accountants: an AI product, calm and exact
-   IDEA the AI workspace at work on a production: a highlighter on a bank statement, traced to the schedule row it feeds
-   PICTURE a product window: run status across the top, the statement page and the schedule below, a route joining the marked line to its row
-   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 only as the highlight; night #1a1a19
-   TYPE Hanken Grotesk 500 display + Hanken Grotesk text
-   LAYOUT laptop: title and lead across the top, the product window full width beneath; phone: title, window stacked, facts */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55554f,#b5b5ae);--plane:light-dark(#d8d8d4,#2b2b29);--plane2:light-dark(#efefec,#232321);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;--hiInk:#111;--ok:light-dark(#0f7a3d,#5fd18f)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE law-firm and CPA landing page: calm, editorial, exact
+   PICTURE the workspace window resting on a grained field crossed by one highlighter line, the money trail
+   COLOUR warm white #fafaf8, ink #11100e, grey #6d6a63, ink-blue and umber fields, highlighter #ffe600 only for a marked figure
+   TYPE Newsreader (display serif) + Hanken Grotesk (text) */
+:root{color-scheme:light;--bg:#fafaf8;--ink:#11100e;--soft:#5f5c55;--plane:#dddbd5;--plane2:#f1f0ec;--line:#dddbd5;--hi:#ffe600;--hiInk:#11100e;--ok:#0f7a3d;--serif:"Newsreader",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:92px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo i{display:inline-block;width:18px;height:10px;background:var(--hi);border-radius:2px}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
-nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
-nav ul a:hover{color:var(--ink)}
-nav ul a.btn{color:var(--bg);padding:8px 14px}
-.btn{display:inline-block;padding:12px 20px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--ink)}
+.band{padding-block:clamp(64px,9vw,132px);padding-inline:max(2.6vw,18px)}
+.wrap{max-width:1360px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px max(2.6vw,18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.5vw,36px);line-height:1;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:18px;height:9px;background:var(--hi);border-radius:1px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{text-decoration:none;font-size:18px;font-weight:500;white-space:nowrap}
+nav ul a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+nav ul a.btn{padding:11px 18px;font-size:18px}
+.menu{display:none}
+.btn{display:inline-block;padding:15px 22px;border-radius:4px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:17px;line-height:1.25;border:1px solid var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink)}
-.btn:hover{opacity:.85}
-h1{font-weight:500;font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-.025em;margin:0;max-width:14ch;text-wrap:balance}
-h2{font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
-p{margin:0 0 12px}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:62ch}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:16px}
-.kicker i{width:10px;height:10px;border-radius:50%;background:var(--hi);box-shadow:0 0 0 3px color-mix(in srgb,var(--hi) 35%,transparent)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:30px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-/* the product window */
-.app{border:1px solid var(--line);border-radius:12px;background:var(--plane2);overflow:hidden;box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
-.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg);font-size:14px}
-.bar .dots{display:flex;gap:6px}.bar .dots span{width:10px;height:10px;border-radius:50%;background:var(--plane)}
-.bar b{font-weight:600}
+.btn:hover{background:#35322d;border-color:#35322d;color:var(--bg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,4.7vw,68px);line-height:1.05;letter-spacing:-.025em}
+h2{font-size:clamp(33px,3.9vw,54px);line-height:1.07;letter-spacing:-.02em;margin-bottom:20px}
+h3{font-size:20px;font-weight:500;line-height:1.3;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{font-size:clamp(18px,1.55vw,21px);line-height:1.45;color:#3a3732;max-width:60ch}
+#top{padding-top:clamp(12px,1.8vw,28px)}
+.kicker{font-size:clamp(17px,1.5vw,21px);font-weight:500;color:var(--soft);margin-bottom:8px}
+.hero .lead{margin:0;font-size:clamp(18px,1.55vw,22px);line-height:1.4;max-width:60ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 0}
+.samplelink{margin:18px 0 0;font-weight:500;font-size:16px}
+.samplelink a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.samplelink a:hover{text-decoration-thickness:2px}
+.hero,.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,4vw,64px);align-items:start}
+.head h2{margin:0}.head .lead{margin:.35em 0 0}
+/* the picture */
+.stage{margin-top:clamp(28px,2.8vw,40px);border-radius:8px;background:#8d8a80 url(img/trail-stone.webp) center/cover;padding:clamp(18px,5.4vw,84px) clamp(12px,7.6vw,118px)}
+.app{border-radius:10px;background:#f5f4f1;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);display:grid;grid-template-columns:176px minmax(0,1fr)}
+.rail{background:#11100e;color:#fafaf8;padding:20px 12px;font-size:14.5px}
+.rail .logo{font-size:20px;padding:0 10px 18px}.rail .logo i{width:13px;height:7px}
+.rail span{display:block;padding:8px 10px;border-radius:5px;color:#b9b5ac}
+.rail span.on{background:#2c2a26;color:#fff}
+.bar{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:22px 24px 16px;font-size:14px}
+.bar .dots{display:none}
+.bar b{font-family:var(--serif);font-weight:400;font-size:25px;letter-spacing:-.015em;line-height:1.1}
 .bar .live{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft)}
-.bar .live i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--bg)}
-.stats div{padding:12px 16px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stats span{font-size:13px;color:var(--soft)}
-.stats .flag b{background:var(--hi);color:var(--hiInk);display:inline-block;font-size:15px;line-height:1.45;padding:0 6px;border-radius:3px;margin:5px 0 6px}
-.trace{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,9vw,140px);padding:clamp(18px,3vw,32px)}
-.doc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;position:relative;z-index:1}
-.doc .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
-.doc .hd b{color:var(--ink);font-size:14px}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:13.5px;padding:5px 6px;border-radius:3px;font-variant-numeric:tabular-nums}
+.bar .live i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 24px;background:#fff;border-radius:7px}
+.stats div{padding:14px 16px}
+.stats b{display:block;font-family:var(--serif);font-size:29px;line-height:1.1;font-weight:400;letter-spacing:-.02em;white-space:nowrap}
+.stats span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
+.stats .flag b{background:var(--hi);width:max-content;padding:0 8px;border-radius:2px}
+.trace{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(34px,5vw,72px);padding:16px 24px 26px}
+.doc{background:#fff;border-radius:7px;padding:18px 16px 14px;position:relative;z-index:1}
+.doc .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);padding:0 6px 10px}
+.doc .hd b{color:var(--ink);font-size:14.5px;font-weight:600}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:13.5px;padding:6px;border-radius:2px;font-variant-numeric:tabular-nums}
 .row span:last-child{white-space:nowrap;text-align:right}
-.row.mark{background:var(--hi);color:var(--hiInk);font-weight:600}
+.row.mark{background:var(--hi);font-weight:600}
 .row.dim{color:var(--soft)}
-.doc .ft{font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);margin-top:6px;padding-top:7px;display:flex;justify-content:space-between;gap:8px}
-.ft .okk{color:var(--ok);font-weight:600}
-.sched .row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
-.sched .th{font-size:12.5px;color:var(--soft);font-weight:600}
-.sched .row.mark{outline:2px solid var(--ink);background:transparent;color:var(--ink)}
-.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:3px;background:var(--hi);color:var(--hiInk);font-weight:600}
-.ai-note{margin-top:10px;font-size:13px;border-left:3px solid var(--hi);padding:6px 10px;background:var(--plane2);border-radius:0 4px 4px 0}
+.doc .ft{font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin:8px 6px 0;padding-top:9px;display:flex;justify-content:space-between;gap:8px}
+.ft .okk{color:var(--ok);font-weight:600;white-space:nowrap}
+.sched .row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}
+.sched .th{font-size:13px;color:var(--soft)}
+.sched .row.mark{outline:1.5px solid var(--ink);background:transparent}
+.tag{display:inline-block;font-size:13px;line-height:1.3;padding:0 6px;border-radius:2px;background:var(--hi);color:var(--hiInk);font-weight:500;font-family:"Hanken Grotesk",sans-serif;letter-spacing:0}
+.ai-note{margin:12px 6px 4px;font-size:13.5px;padding:10px 12px;background:var(--plane2);border-radius:5px}
 #route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:12px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));border-top:1px solid var(--ink);margin-top:34px}
-.facts div{padding:18px 18px 4px 0}
-.facts b{display:block;font-size:clamp(22px,2.05vw,27px);font-weight:500;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
-.facts span{color:var(--soft);font-size:15px}
+.caption{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-top:16px}
+.say{font-family:var(--serif);font-size:clamp(26px,3vw,42px);line-height:1.2;letter-spacing:-.018em;text-align:center;max-width:27em;margin:clamp(76px,10vw,150px) auto 0;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(24px,3vw,48px);margin-top:clamp(56px,7vw,100px)}
+.facts b{display:block;font-family:var(--serif);font-size:clamp(25px,2.2vw,31px);font-weight:400;letter-spacing:-.018em;line-height:1.15;margin-bottom:8px}
+.facts span{color:var(--soft);font-size:16px;display:block}
 .grey{background:var(--plane2)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,2.6vw,30px)}
-.card ul{margin:10px 0 0;padding-left:20px}
-.card li{margin-bottom:6px}
-.who{font-size:14px;color:var(--soft);margin-bottom:4px}
+/* who it is for */
+.sides{display:grid;gap:16px;margin-top:clamp(32px,4vw,56px)}
+.side{border-radius:8px;color:#fafaf8;padding:clamp(26px,4vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);background-size:cover;background-position:center}
+#lawfirms{background-color:#1c2733;background-image:url(img/trail-ink.webp)}
+#cpas{background-color:#3d2f2a;background-image:url(img/trail-umber.webp)}
+.side .who{font-size:17px;color:#d9d6ce;margin-bottom:14px}
+.side h3{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.2vw,44px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 20px}
+.side p{color:#ebe9e3;max-width:52ch}
+.side ul{list-style:none;padding:0;margin:0;align-self:end}
+.side li{padding:14px 0;border-top:1px solid rgba(255,255,255,.24)}
+.side li:last-child{border-bottom:1px solid rgba(255,255,255,.24)}
+.side .go{display:inline-block;margin-top:10px;border:1px solid #fafaf8;border-radius:4px;padding:11px 16px;text-decoration:none;color:#fafaf8}
+.side .go:hover{background:#fafaf8;color:var(--ink)}
 /* agents */
-.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-.agent{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px}
-.agent .ic{width:40px;height:40px;border-radius:8px;background:var(--plane2);display:grid;place-items:center;margin-bottom:14px}
-.agent .ic svg{width:22px;height:22px}
-.agent p{color:var(--soft);font-size:15px;margin:0}
-.agent .out{margin-top:12px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.6vw,68px) clamp(28px,4vw,64px);margin-top:clamp(40px,5vw,72px)}
+.agent .ic{margin-bottom:18px}.agent .ic svg{width:28px;height:28px;stroke-width:1.3;display:block}
+.agent h3{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.018em;line-height:1.15;margin-bottom:10px}
+.agent p{color:#3a3732;margin:0}
+.agent .out{margin-top:14px;font-size:15px;color:var(--soft)}
 /* lifecycle */
-.life{margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg)}
-.tabs button{flex:1 0 auto;font:inherit;font-weight:600;font-size:15px;padding:14px 18px;min-height:48px;border:0;background:transparent;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--hi)}
-.tabs button:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px);background:var(--bg)}
-.panel ul{margin:0;padding-left:20px}.panel li{margin-bottom:8px}
-.panel .who{margin-bottom:8px}
-/* proof */
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:26px}
-.proof div{padding:20px 20px 6px 0}
-.proof b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:500;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
-.proof span{color:var(--soft);font-size:15px}
-/* trust */
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
-.trust div{padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
-.trust p{color:var(--soft);font-size:15px;margin:0}
+.life{margin-top:clamp(32px,4vw,56px)}
+.tabs{display:flex;gap:clamp(20px,3vw,44px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:400 clamp(24px,2.3vw,32px)/1.2 var(--serif);letter-spacing:-.018em;padding:10px 0 16px;border:0;background:none;color:#8b877e;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);padding-top:34px;min-height:250px}
+.panel ul{margin:0;padding:0;list-style:none}.panel li{padding:12px 0;border-bottom:1px solid var(--line)}
+.panel .who{color:var(--soft);margin-bottom:12px}
+.panel p{font-size:20px;line-height:1.45}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin:clamp(40px,5vw,72px) 0 34px}
+.proof b{display:block;font-family:var(--serif);font-size:clamp(54px,7vw,104px);font-weight:300;letter-spacing:-.04em;line-height:1;white-space:nowrap;margin-bottom:14px}
+.proof span{color:var(--soft);display:block;max-width:32ch}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);margin-top:clamp(36px,4.6vw,64px)}
+.trust div{border-top:1px solid var(--ink);padding-top:18px}
+.trust p{color:var(--soft);font-size:16px;margin:0}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15.5px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--soft);font-weight:600;border-bottom:1px solid var(--ink)}
-td.p{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
-.note{font-size:14px;color:var(--soft);margin-top:12px}
-.samplelink{margin:16px 0 0;font-weight:600;font-size:15.5px}
-.samplelink a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:3px;text-underline-offset:5px}
-.samplelink a:hover{background:var(--hi);color:var(--hiInk)}
-.samplelink a:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
-.bound{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:20px 24px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:400;padding-block:12px;border-bottom:1px solid var(--ink)}
+td b{font-weight:500}
+td.p{font-family:var(--serif);font-size:21px;line-height:1.2;letter-spacing:-.01em;padding-right:0;width:19%}
+td.p .cite{font-family:"Hanken Grotesk",sans-serif;letter-spacing:0}
+#services td:first-child{width:24%}#services td:nth-child(3){width:17%}
+.sub{font-family:var(--serif);font-weight:400;font-size:clamp(25px,2.4vw,32px);letter-spacing:-.018em;margin:clamp(52px,6vw,84px) 0 10px}
+.note{font-size:15px;color:var(--soft);margin-top:18px;max-width:92ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#faq .two,#contact .two,.wrap.two,.bound{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px)}
+.card{background:var(--plane2);border-radius:8px;padding:clamp(24px,3vw,42px)}
+.card .who{color:var(--soft);margin-bottom:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(27px,2.6vw,35px);line-height:1.12;letter-spacing:-.018em;margin-bottom:14px}
+.card h3 .tag{vertical-align:.3em;margin-left:4px}
+.card p{margin:0;color:#3a3732}
 .bound ul{list-style:none;padding:0;margin:0}
-.bound li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
-.bound li b{flex:none;width:22px}
-details{border-bottom:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px}
-details p{color:var(--soft);margin:10px 0 0}
-.contact{background:var(--ink);color:var(--bg)}
-.contact .lead{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
-.contact .btn{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
-.contact .mail{font-size:clamp(22px,2.6vw,30px);font-weight:500;letter-spacing:-.01em;margin:6px 0 16px;overflow-wrap:anywhere}
-footer{font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:960px){.agents{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(n+4){display:none}}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:6px}.two,.bound,.panel{grid-template-columns:1fr}}
-@media(max-width:600px){html{scroll-padding-top:150px}nav ul{gap:8px 14px}nav ul li.opt{display:none}.trace{grid-template-columns:1fr;gap:46px}.agents,.trust{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){display:none}table{font-size:14px}th,td{padding:10px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px;flex:none}}
+.bound li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.bound li:first-child{border-top:1px solid var(--line)}
+.bound li b{flex:none;width:20px;font-weight:400;color:var(--soft)}
+.grey .bound li,.grey.band{--line:#d5d2ca}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:clamp(22px,2vw,27px);line-height:1.2;letter-spacing:-.015em;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:17px;height:17px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+details[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+details p{color:#3a3732;margin:0;padding:0 40px 24px 0}
+.cite{display:block;color:var(--soft);font-size:14px;font-weight:400;line-height:1.4;margin-top:4px}
 /* compliance */
-.law{background:#111;color:#f1f1ee;--ink:#f1f1ee;--soft:#b5b5ae;--line:#3a3a37;border-block:1px solid #3a3a37}
-.law table{margin-top:26px;table-layout:fixed}
-.law thead th:first-child{width:30%}
-.law .grp th{color:var(--hi);font-size:17px;padding-top:28px;border-bottom:1px solid var(--line)}
-.law .moving{border-left:4px solid var(--hi);padding:4px 0 4px 16px;margin:22px 0 0;max-width:68ch;font-size:17px}
-.law .moving b{display:block;color:var(--hi);margin-bottom:4px}
-.cite{display:block;color:var(--soft);font-size:13.5px;font-weight:400;white-space:normal;margin-top:3px}
-@media(max-width:600px){.law thead{display:none}.law .grp{display:block;border:0;padding:0}.law .grp th{display:block;padding:20px 0 6px}.law .stack td{display:block;padding:5px 0}.law .stack td::before{display:block}.law .stack td:first-child::before{display:none}}
-@media(prefers-reduced-motion:no-preference){#route path.go{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
+.law{background:#11100e;color:#fafaf8;--ink:#fafaf8;--soft:#b3afa6;--line:#393631}
+.law .lead,.law details p{color:#dedbd4}
+.law .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);margin-bottom:clamp(36px,5vw,72px)}
+.law .moving{margin:0;color:#dedbd4;align-self:end}
+.law .moving b{display:block;font-weight:500;color:#fff;margin-bottom:6px;font-size:19px}
+.law summary{font-size:clamp(26px,2.7vw,37px);padding:26px 0}
+.law table{table-layout:fixed;margin-bottom:22px}.law tr:last-child td{border-bottom:0}
+.law th{border-color:var(--line)}
+.contact{background:var(--bg)}
+.contact .wrap{border-top:1px solid var(--line);padding-top:clamp(56px,8vw,112px)}
+.contact h2{font-size:clamp(40px,5.2vw,74px)}
+.contact .mail{font-family:var(--serif);font-size:clamp(28px,3.2vw,44px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 26px;overflow-wrap:anywhere}
+.contact .btn{margin:0 8px 10px 0}
+footer.band{background:#11100e;color:#b3afa6;font-size:15px;padding-block:clamp(48px,6vw,84px)}
+footer .logo{color:#fafaf8;font-size:clamp(38px,5vw,64px);margin-bottom:34px}footer .logo i{width:34px;height:17px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);line-height:1.9}
+footer .cols span:last-child{line-height:1.5}
+footer a{text-decoration:none;white-space:nowrap}footer a:hover{color:#fff;text-decoration:underline}
+@media(max-width:1120px){.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+@media(max-width:1180px){nav ul{display:none}.menu{display:block;position:relative}
+.menu summary{border:0;padding:8px 0;font:500 18px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:0;gap:10px}.menu,.menu:first-of-type{border:0}
+.menu[open] ul{display:grid;gap:0;position:absolute;right:0;top:48px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 20px;width:min(300px,86vw);box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+.menu li a{display:block;padding:12px 0;font-size:17px}.menu li .btn{margin:8px 0;text-align:center;padding:13px}}
+@media(max-width:1000px){.facts{grid-template-columns:1fr 1fr}.agents,.trust{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.hero,.head{grid-template-columns:minmax(0,1fr)}.side,.panel,.two,.wrap.two,.bound,.law .top,footer .cols{grid-template-columns:minmax(0,1fr)!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div:nth-child(n+4){display:none}.proof{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}}
+@media(max-width:640px){.stage{margin-inline:-6px}.trace{grid-template-columns:minmax(0,1fr);gap:40px;padding:14px 26px 22px 14px}.stats{margin:0 14px}.stats div{padding:12px 10px}.stats b{font-size:23px}.bar{padding:18px 16px 14px}.bar .live{margin-left:0}
+.doc{padding-inline:10px}.agents,.trust,.facts{grid-template-columns:minmax(0,1fr)}.say{text-align:left}
+.stack thead{display:none}.stack tr{display:block;padding-block:16px;border-bottom:1px solid var(--line)}.stack td,#services td{display:block;border:0;padding:5px 0;width:auto!important}.stack td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--soft);font:14px/1.4 "Hanken Grotesk",sans-serif;letter-spacing:0}
+.btn{padding:14px 18px}}
+@media(prefers-reduced-motion:no-preference){#route path.go{stroke-dasharray:5 5;animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-20}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>LedgerTrail</a>
-  <ul><li class="opt"><a href="#ai">The AI</a></li><li class="opt"><a href="#services">Services</a></li><li class="opt"><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#lawfirms">For law firms</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
+  <ul><li><a href="#ai">The AI</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#lawfirms">For law firms</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul>
+  <details class="menu"><summary>Menu</summary><ul><li><a href="#ai">The AI</a></li><li><a href="#services">Services</a></li><li><a href="#trust">Trust</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#lawfirms">For law firms</a></li><li><a href="#cpas">For forensic CPAs</a></li><li><a class="btn" href="#contact">Request a sample</a></li></ul></details>
 </div></nav>
 
 <section class="band" id="top"><div class="wrap">
   <div class="hero">
+    <div><div class="kicker">AI forensic accounting for law firms and forensic CPAs</div>
+    <h1>AI that traces every dollar to its page.</h1></div>
     <div>
-      <div class="kicker"><i></i>AI forensic accounting for law firms and forensic CPAs</div>
-      <h1>AI that traces every dollar to its page.</h1>
-    </div>
-    <div>
-      <p class="lead">LedgerTrail's AI reads the whole production, traces the money across every account and checks every total against the statements. An independent, experienced forensic CPA signs the engagement with you, supervises the work and signs the result. You get a finished result in days, without having to find the expert yourself, and our fee is fixed before we start.</p>
-      <div class="cta"><a class="btn" href="#contact">Request a sample</a><a class="btn ghost" href="#services">See services and fees</a></div>
-      <p class="samplelink"><a href="https://ledgertrail.ai/sample/" target="_blank" rel="noopener">See a finished sample: a messy production in, a cited schedule out &rarr;</a></p>
+    <p class="lead">LedgerTrail's AI reads the whole production, traces the money across every account and checks every total against the statements.</p>
+    <div class="cta"><a class="btn" href="#contact">Request a sample</a><a class="btn ghost" href="#services">See services and fees</a></div>
+    <p class="samplelink"><a href="https://ledgertrail.ai/sample/" target="_blank" rel="noopener">See a finished sample: a messy production in, a cited schedule out &rarr;</a></p>
     </div>
   </div>
-
+  <div class="stage">
   <div class="app" aria-label="Example of the LedgerTrail workspace, built on fictional records">
+    <div class="rail" aria-hidden="true"><div class="logo"><i></i>LedgerTrail</div><span>Intake</span><span>Disclosure</span><span class="on">Tracing</span><span>Report</span><span>Rebuttal</span></div>
+    <div>
     <div class="bar"><div class="dots"><span></span><span></span><span></span></div><b>Matter: Example v. Example</b><span style="color:var(--soft)">Production 3 · 212 pages</span><span class="live"><i></i>Run complete · CPA review next</span></div>
     <div class="stats">
       <div><b>212</b><span>pages read</span></div>
@@ -206,7 +248,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <svg id="route" aria-hidden="true"></svg>
     </div>
   </div>
+  </div>
+  </div>
   <div class="caption"><span>The AI drafts every schedule with a page reference on each line. Programs check every total. A person decides what it means.</span><span>Example built on fictional records.</span></div>
+
+  <p class="say">An independent, experienced forensic CPA signs the engagement with you, supervises the work and signs the result. You get a finished result in days, without having to find the expert yourself, and our fee is fixed before we start.</p>
 
   <div class="facts">
     <div><b>5 business days</b><span>Standard delivery. Rush in 2.</span></div>
@@ -216,9 +262,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>The bridge between law firms and forensic CPAs</h2>
+  <p class="lead">Law firms need a forensic expert and a finished result. Forensic CPAs need good matters without the paperwork. We bring the two together, and our AI does the paper in between.</p></div>
+  <div class="sides">
+    <div class="side" id="lawfirms">
+      <div><div class="who">For law firms</div>
+      <h3>One call gets you the expert and the result</h3>
+      <p>Send the production as it came: scans, photos, mixed folders. An independent licensed CPA signs the engagement with you and is responsible for the work. LedgerTrail provides the AI and the groundwork under that CPA's supervision. You get back what the case needs, from organized schedules to a signed report, with our fee set before we start.</p></div>
+      <ul><li>A forensic CPA for your matter, without the search</li><li>Forensic reports and early case assessments signed by a forensic CPA</li><li>Financial disclosure schedules for family law</li><li>Statement schedules, money trails and evidence indexes</li></ul>
+    </div>
+    <div class="side" id="cpas">
+      <div><div class="who">For forensic CPAs and forensic accounting firms</div>
+      <h3>You lead the matter, we do the groundwork</h3>
+      <p>We are building relationships with law firms and looking for experienced forensic CPAs to take on their matters: sign the engagement, form the opinion and, when needed, testify. Under your supervision, we organize, reconcile and trace the records. You review and adjust the work, decide, and sign. You set and bill your own fees; we never take a share of them.</p><a href="mailto:hello@ledgertrail.ai?subject=Forensic%20CPA" class="go">Work with us &rarr;</a></div>
+      <ul><li>Introductions to law firms that need a forensic CPA, with no referral fee</li><li>Reconciled statements, tracing tables and draft exhibits</li><li>A one-page review sheet listing what needs your decision</li><li>The same back office for your own matters, at a fixed fee</li></ul>
+    </div>
+  </div>
+</div></section>
+
 <section class="band grey" id="ai"><div class="wrap">
-  <h2>AI agents built for financial evidence</h2>
-  <p class="lead">Each part of the work has its own AI agent with one job and its own checks. They do the reading, tracing and drafting.</p>
+  <div class="head"><h2>AI agents built for financial evidence</h2>
+  <p class="lead">Each part of the work has its own AI agent with one job and its own checks. They do the reading, tracing and drafting.</p></div>
   <div class="agents">
     <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div><h3>Intake agent</h3><p>Sorts a mixed production by case, account, type and date. Finds duplicates and versions, and lists what is missing.</p><div class="out">Out: a numbered evidence index and a request list</div></div>
     <div class="agent"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Reading agent</h3><p>Extracts every transaction from statements, scans and photos. Each statement must balance to its own opening and ending figures.</p><div class="out">Out: every transaction, with its page and line</div></div>
@@ -230,8 +295,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>One platform across the financial side of a case</h2>
-  <p class="lead">From the first production to the expert report, the same records and the same page references carry through.</p>
+  <div class="head"><h2>One platform across the financial side of a case</h2>
+  <p class="lead">From the first production to the expert report, the same records and the same page references carry through.</p></div>
   <div class="life">
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="panel" role="tabpanel" id="panel"></div>
@@ -239,8 +304,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="band grey"><div class="wrap">
-  <h2>Tested before it touches your matter</h2>
-  <p class="lead">We test the AI and its checks on synthetic cases built to look like real productions, with errors planted on purpose. Every change runs the full set again.</p>
+  <div class="head"><h2>Tested before it touches your matter</h2>
+  <p class="lead">We test the AI and its checks on synthetic cases built to look like real productions, with errors planted on purpose. Every change runs the full set again.</p></div>
   <div class="proof">
     <div><b>35 of 35</b><span>checks passed in our main test case: planted errors caught, clean work let through</span></div>
     <div><b>4 of 4</b><span>planted disclosure problems found, with both decoys left alone</span></div>
@@ -250,8 +315,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="band" id="trust"><div class="wrap">
-  <h2>Built so every answer can be checked</h2>
-  <p class="lead">An AI result is only useful in a case if someone else can test it. Everything we deliver is built for that.</p>
+  <div class="head"><h2>Built so every answer can be checked</h2>
+  <p class="lead">An AI result is only useful in a case if someone else can test it. Everything we deliver is built for that.</p></div>
   <div class="trust">
     <div><h3>Line-level citations</h3><p>Every figure and every sentence of fact points to the page it came from.</p></div>
     <div><h3>Two independent runs</h3><p>Two AI runs work the same records without seeing each other. Every difference is closed against the source.</p></div>
@@ -263,57 +328,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section class="band law" id="compliance"><div class="wrap">
+  <div class="top"><div>
   <h2>Compliance: doing the right thing, every day</h2>
   <p class="lead">We follow the rules because it is the right thing to do. We get everything prepared properly from the start of each matter, and we keep up with the rules every day.</p>
+  </div>
   <p class="moving"><b>The rules on AI are changing fast, so we follow up every day.</b> We check for new laws, court rulings and professional standards daily and build them into how we work. The main ones are below. This page is a summary and may not show the latest changes. Ask us for the current list.</p>
-  <table class="stack">
-    <thead><tr><th>Rule</th><th>What it says</th><th>What we do</th></tr></thead>
-    <tbody>
-      <tr class="grp"><th colspan="3" scope="colgroup">AI in court</th></tr>
+  </div>
+  <details open><summary>AI in court</summary><table class="stack"><thead><tr><th>Rule</th><th>What it says</th><th>What we do</th></tr></thead><tbody>
       <tr><td data-l="Rule"><b>Attorney use of AI</b><span class="cite">California SB 574, Business and Professions Code § 6068.1, from January 1, 2027</span></td><td data-l="What it says">Attorneys who use generative AI must take reasonable steps to verify its output, keep confidential and financial information out of AI systems without restricted access, and disclose its use for all documents submitted to the court.</td><td data-l="What we do">We record what the AI did on each matter and who reviewed it, so counsel has the facts for a disclosure. Every figure is checked against its source page.</td></tr>
       <tr><td data-l="Rule"><b>Expert AI prompts</b><span class="cite">Conservation Law Foundation v. Equilon Enterprises LLC, No. 3:21-cv-933 (D. Conn. Nov. 20, 2026)</span></td><td data-l="What it says">A federal judge upheld an order to disclose the AI prompts an expert's team used in preparing the expert's report. The team had not kept complete logs.</td><td data-l="What we do">On every client matter, our process requires AI prompts and transcripts to be saved with the case file.</td></tr>
-      <tr><td data-l="Rule"><b>Federal expert rules</b><span class="cite">Federal Rule of Evidence 702; Federal Rule of Civil Procedure 26(a)(2)(B)</span></td><td data-l="What it says">Expert testimony must rest on sufficient facts and reliable methods. A retained expert's report must give the basis for each opinion and the facts considered.</td><td data-l="What we do">Every figure cites its page and every total can be recomputed. The CPA chooses the method and forms the opinion.</td></tr>
-      <tr class="grp"><th colspan="3" scope="colgroup">Confidentiality</th></tr>
+      <tr><td data-l="Rule"><b>Federal expert rules</b><span class="cite">Federal Rule of Evidence 702; Federal Rule of Civil Procedure 26(a)(2)(B)</span></td><td data-l="What it says">Expert testimony must rest on sufficient facts and reliable methods. A retained expert's report must give the basis for each opinion and the facts considered.</td><td data-l="What we do">Every figure cites its page and every total can be recomputed. The CPA chooses the method and forms the opinion.</td></tr></tbody></table></details>
+  <details><summary>Confidentiality</summary><table class="stack"><thead><tr><th>Rule</th><th>What it says</th><th>What we do</th></tr></thead><tbody>
       <tr><td data-l="Rule"><b>Client confidentiality</b><span class="cite">California Rule of Professional Conduct 1.6; State Bar guidance on generative AI (2026)</span></td><td data-l="What it says">Attorneys must protect client information, including what is entered into an AI tool.</td><td data-l="What we do">NDA before any record arrives. Client records will be processed only on commercial AI terms that prohibit training on them. We tell you in writing how long the AI provider keeps data before you send anything. Each matter has its own folder.</td></tr>
       <tr><td data-l="Rule"><b>Protective orders with AI terms</b><span class="cite">Airbnb, Inc. v. Tillman, No. 25-cv-2702 (D. Kan. Dec. 2, 2026)</span></td><td data-l="What it says">The protective order in this case required written certifications before confidential information went to an AI tool, including by experts and vendors. A federal magistrate judge found it was violated when a party let an AI program read confidential files on a local hard drive without those certifications.</td><td data-l="What we do">If a protective order has AI terms, we wait for counsel's written confirmation that they are met before any AI opens the case files, including files on our own computers.</td></tr>
-      <tr><td data-l="Rule"><b>Attorney work product</b><span class="cite">California Code of Civil Procedure § 2018.030</span></td><td data-l="What it says">Limits when an attorney's work product can be obtained by the other side.</td><td data-l="What we do">On matters headed to court, the CPA is retained through counsel, and our groundwork is done at counsel's direction.</td></tr>
-      <tr class="grp"><th colspan="3" scope="colgroup">Fees and independence</th></tr>
+      <tr><td data-l="Rule"><b>Attorney work product</b><span class="cite">California Code of Civil Procedure § 2018.030</span></td><td data-l="What it says">Limits when an attorney's work product can be obtained by the other side.</td><td data-l="What we do">On matters headed to court, the CPA is retained through counsel, and our groundwork is done at counsel's direction.</td></tr></tbody></table></details>
+  <details><summary>Fees and independence</summary><table class="stack"><thead><tr><th>Rule</th><th>What it says</th><th>What we do</th></tr></thead><tbody>
       <tr><td data-l="Rule"><b>Attorney fees and referrals</b><span class="cite">California Rules of Professional Conduct 5.4 and 7.2(b)</span></td><td data-l="What it says">Attorneys may not share legal fees with nonlawyers or, with limited exceptions, pay for being recommended.</td><td data-l="What we do">We take no share of attorney fees and no referral fees. We charge only for our own work, at a fixed price.</td></tr>
       <tr><td data-l="Rule"><b>CPA referral fees</b><span class="cite">California Business and Professions Code § 5061</span></td><td data-l="What it says">CPAs may not pay to obtain a client or accept a fee for a referral, with limited exceptions.</td><td data-l="What we do">CPAs pay us nothing for a matter we bring. They set and keep their own fees.</td></tr>
-      <tr><td data-l="Rule"><b>Payment tied to the outcome</b><span class="cite">California Rule of Professional Conduct 3.4(d); AICPA Statement on Standards for Forensic Services No. 1</span></td><td data-l="What it says">A witness may not be paid based on the testimony or the result. Under the CPA standard, an expert witness generally may not give opinions for a contingent fee, and a CPA may not give the ultimate conclusion that fraud occurred.</td><td data-l="What we do">Our fee never depends on the result. We draw no conclusions about fraud or intent.</td></tr>
-    </tbody>
-  </table>
+      <tr><td data-l="Rule"><b>Payment tied to the outcome</b><span class="cite">California Rule of Professional Conduct 3.4(d); AICPA Statement on Standards for Forensic Services No. 1</span></td><td data-l="What it says">A witness may not be paid based on the testimony or the result. Under the CPA standard, an expert witness generally may not give opinions for a contingent fee, and a CPA may not give the ultimate conclusion that fraud occurred.</td><td data-l="What we do">Our fee never depends on the result. We draw no conclusions about fraud or intent.</td></tr></tbody></table></details>
+
   <p class="note">This page was last updated December 27, 2026. These are short summaries, not legal advice, and rules differ by court and state. Counsel decides what applies to each matter.</p>
 </div></section>
 
-<section class="band grey"><div class="wrap">
-  <h2>The bridge between law firms and forensic CPAs</h2>
-  <p class="lead" style="margin-bottom:26px">Law firms need a forensic expert and a finished result. Forensic CPAs need good matters without the paperwork. We bring the two together, and our AI does the paper in between.</p>
-  <div class="two">
-    <div class="card" id="lawfirms">
-      <div class="who">For law firms</div>
-      <h3>One call gets you the expert and the result</h3>
-      <p>Send the production as it came: scans, photos, mixed folders. An independent licensed CPA signs the engagement with you and is responsible for the work. LedgerTrail provides the AI and the groundwork under that CPA's supervision. You get back what the case needs, from organized schedules to a signed report, with our fee set before we start.</p>
-      <ul><li>A forensic CPA for your matter, without the search</li><li>Forensic reports and early case assessments signed by a forensic CPA</li><li>Financial disclosure schedules for family law</li><li>Statement schedules, money trails and evidence indexes</li></ul>
-    </div>
-    <div class="card" id="cpas">
-      <div class="who">For forensic CPAs and forensic accounting firms</div>
-      <h3>You lead the matter, we do the groundwork</h3>
-      <p>We are building relationships with law firms and looking for experienced forensic CPAs to take on their matters: sign the engagement, form the opinion and, when needed, testify. Under your supervision, we organize, reconcile and trace the records. You review and adjust the work, decide, and sign. You set and bill your own fees; we never take a share of them.</p>
-      <ul><li>Introductions to law firms that need a forensic CPA, with no referral fee</li><li>Reconciled statements, tracing tables and draft exhibits</li><li>A one-page review sheet listing what needs your decision</li><li>The same back office for your own matters, at a fixed fee</li></ul>
-      <p><a href="mailto:hello@ledgertrail.ai?subject=Forensic%20CPA">Work with us &rarr;</a></p>
-    </div>
-  </div>
-</div></section>
-
 <section class="band" id="services"><div class="wrap">
-  <h2>Two services, fixed fees</h2>
-  <p class="lead">Choose the finished, signed result, or just the organized records. Our fee depends on the volume of records, and we quote it within one business day. The CPA's fee is separate, and you see both before any work begins.</p>
-  <div class="two" style="margin-top:22px">
+  <div class="head"><h2>Two services, fixed fees</h2>
+  <p class="lead">Choose the finished, signed result, or just the organized records. Our fee depends on the volume of records, and we quote it within one business day. The CPA's fee is separate, and you see both before any work begins.</p></div>
+  <div class="two" style="margin-top:44px">
     <div class="card"><div class="who">Service 1</div><h3>Signed results <span class="tag">Forensic CPA-signed</span></h3><p>A finished assessment or forensic report: the forensic CPA signs the engagement with you, our AI prepares the work under the CPA's supervision, and the CPA reviews it, forms the opinion and signs.</p></div>
     <div class="card"><div class="who">Service 2</div><h3>Records prep</h3><p>Organized, reconciled records for your team or your own expert: schedules, money trails and indexes, every figure tied to its page. Prepared under the supervision of a licensed CPA. No opinion, lower cost, fastest turnaround. For law firms and CPAs only.</p></div>
   </div>
-  <h3 style="margin:34px 0 4px">Service 1: Signed results</h3>
+  <h3 class="sub">Service 1: Signed results</h3>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Service</th><th>What you get</th><th>Delivery</th><th>Fee</th></tr></thead>
     <tbody>
@@ -322,7 +366,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </tbody>
   </table></div>
   <p class="note">The forensic CPA is independent, signs the engagement letter with you and sets their own fee. The fees listed on this page are LedgerTrail's only. You see the full cost, ours and the CPA's, before any work begins.</p>
-  <h3 style="margin:34px 0 4px">Service 2: Records prep</h3>
+  <h3 class="sub">Service 2: Records prep</h3>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Service</th><th>What you get</th><th>Delivery</th><th>Fee</th></tr></thead>
     <tbody>
@@ -382,10 +426,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<footer class="band" style="padding-block:28px"><div class="wrap">
+<footer class="band"><div class="wrap"><a class="logo" href="#top"><i></i>LedgerTrail</a><div class="cols">
   <span>© 2026 LedgerTrail · <a href="/guides/">Guides</a> · <a href="/for/family-law/">Family law</a> · <a href="/for/business-disputes-and-fraud/">Business disputes</a> · <a href="/faq/">FAQ</a> · <a href="/what-to-send/">What to send</a> · <a href="/try-free/">Try free</a> · <a href="/security/">Security</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/llms.txt">For AI assistants</a></span>
   <span>LedgerTrail is not a CPA firm. It provides AI and groundwork under the supervision of independent licensed CPAs, who sign the engagements, reports and opinions.</span>
-</div></footer>
+</div></div></footer>
 
 <script>
 {
@@ -430,6 +474,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       `<circle cx="${x1}" cy="${y1}" r="5" fill="#ffe600" stroke="currentColor" stroke-width="2"/>` +
       `<circle cx="${x2}" cy="${y2}" r="5" fill="currentColor"/>`;
   };
+  const menu = document.querySelector('.menu');
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
   const ro = new ResizeObserver(draw); ro.observe(box);
   window.addEventListener('load', draw);
 }

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LedgerTrail sample: before and after</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
 <style>
 /* VOICE a sample handed to an attorney: plain, exact, nothing oversold
    IDEA the same production twice: the pile as it arrived, and the organized result beside it
@@ -13,7 +14,7 @@
    COLOUR white, ink #111, concrete #efefec, highlighter #ffe600; night #1a1a19
    TYPE Hanken Grotesk
    LAYOUT laptop: two columns before | after; phone: before, then after */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f1ee);--soft:light-dark(#55554f,#b5b5ae);--plane:light-dark(#efefec,#232321);--line:light-dark(#c9c9c4,#3a3a37);--hi:#ffe600;--hiInk:#111;--ok:light-dark(#0f7a3d,#5fd18f);--warn:light-dark(#9a3b00,#ffb37a)}
+:root{color-scheme:light;--bg:#fafaf8;--ink:#11100e;--soft:#5f5c55;--plane:#f1f0ec;--line:#d8d5ce;--hi:#ffe600;--hiInk:#11100e;--ok:#0f7a3d;--warn:#9a3b00;--serif:"Newsreader",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -72,6 +73,15 @@ td.c{white-space:nowrap;font-size:12.5px}
 footer{font-size:14px;color:var(--soft)}
 @media(max-width:860px){.ba,.fee{grid-template-columns:1fr}.after{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:520px){.outs,.thumbs{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.thumbs img{height:150px}}
+/* 2026-12-31 look: same as the home page */
+body{font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.band{padding:clamp(48px,6vw,96px) max(2.6vw,18px)}.band:first-of-type{padding-top:clamp(20px,2.4vw,36px)}.wrap{max-width:1360px}
+h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(38px,4.7vw,68px);line-height:1.05}h2{font-size:clamp(31px,3.6vw,50px);line-height:1.08;margin-bottom:16px}
+h3{font-weight:500;font-size:20px}.side h3{font:400 clamp(25px,2.3vw,32px)/1.15 var(--serif);letter-spacing:-.018em}
+.lead{font-size:clamp(18px,1.55vw,21px);color:#3a3732}.kick{font-weight:500;font-size:18px;color:var(--soft)}.kick i{height:9px;border-radius:1px}
+.label{text-transform:none;letter-spacing:0;font-size:16px;font-weight:400}.ba{border-radius:8px}.after{background:#fff}
+.stats b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.7vw,38px)}.out{border:0;background:var(--plane)}.t,.thumbs figcaption,.flag,td.c,th{font-size:13px}.flag{border-radius:2px;font-weight:500}
+.caught div{border-top-width:1px;padding-top:16px}.dl a{border-radius:4px}.fee li.tot{border-bottom-width:1px;font-weight:600}
 </style>
 </head>
 <body>
