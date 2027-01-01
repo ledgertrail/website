@@ -1,7 +1,7 @@
 # California divorce financial disclosures: FL-140, FL-142 and FL-150 explained
 
 Source: https://ledgertrail.ai/divorce-guide/california/financial-disclosures/
-Published by LedgerTrail, 2026-12-29
+Published by LedgerTrail, 2027-01-01
 
 What each spouse must disclose in a California divorce, when, on which forms, and what happens when a disclosure is incomplete.
 
@@ -19,7 +19,7 @@ Spouses owe each other a fiduciary duty that continues until the property is div
 
 ### When
 - **Preliminary disclosure:** the spouse who filed serves it with the petition or within 60 days of filing; the other spouse within 60 days of filing the response (Family Code § 2104).
-- **Final disclosure:** due before or at settlement or trial, unless both spouses waive it in writing (Family Code § 2105).
+- **Final disclosure:** due before or at the time the spouses sign a settlement agreement or, if the case goes to trial, no later than 45 days before the first assigned trial date, unless the court orders otherwise for good cause. Both spouses can waive it, but only after exchanging preliminary disclosures and current income and expense declarations, and only by a waiver under penalty of perjury, made in open court or by separate stipulation (Family Code § 2105).
 - A Declaration Regarding Service (FL-141) is filed to show the disclosure was served. The disclosure itself is not filed with the court.
 
 ### When a disclosure is wrong or incomplete

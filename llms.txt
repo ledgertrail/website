@@ -29,6 +29,11 @@ Each guide is also available as plain Markdown at the .md link below.
 - [Embezzlement by an employee or partner in a California business: how the money is traced and proved](https://ledgertrail.ai/guides/embezzlement-small-business-california.md): The warning signs of embezzlement in a small business, the civil and criminal routes in California, and how forensic accounting proves the loss.
 - [California SB 574: the new AI rules for attorneys, and what to ask your experts](https://ledgertrail.ai/guides/california-sb-574-ai-rules-attorneys-experts.md): From January 1, 2027, California attorneys must verify AI output, protect confidential information and disclose AI use to the court. What that means for forensic accounting work.
 
+## How we work
+
+- [Why not just use software or ChatGPT?](https://ledgertrail.ai/why-not-just-software/): When a statement tool or a general AI is enough, and when a matter needs traced, checked work signed by a licensed forensic CPA.
+- [How our work holds up in court](https://ledgertrail.ai/how-our-work-holds-up/): Summaries of voluminous records, a sponsoring expert, figures traced to the page and a log of every AI step. How LedgerTrail builds financial evidence that can be tested.
+
 ## Fees
 
 - [Fee estimator](https://ledgertrail.ai/fees/estimate/): fixed fee by page count; the supervising CPA's fee is separate

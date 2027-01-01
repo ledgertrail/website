@@ -1,7 +1,7 @@
 # Tracing separate and community property in California: the methods and the records
 
 Source: https://ledgertrail.ai/guides/tracing-separate-community-property-california/
-Published by LedgerTrail, 2026-12-29
+Published by LedgerTrail, 2027-01-01
 
 How separate property is traced through commingled accounts, businesses and homes in a California divorce, and what records each method needs.
 
@@ -25,7 +25,7 @@ Either way, the analysis needs the value at the date of marriage, the value now,
 When community funds pay down the mortgage on a home one spouse bought before marriage, the community gets a share of the equity (*In re Marriage of Moore*, 1980; *In re Marriage of Marsden*, 1982). The calculation needs the purchase price, the down payment, loan balances over time and the value at the relevant dates.
 
 ### Reimbursements
-- **Family Code § 2640:** a spouse who used traceable separate funds toward community property may be reimbursed for the contribution, without interest or appreciation, unless they waived it in writing.
+- **Family Code § 2640:** a spouse who can trace separate funds used to buy or improve community property, or to pay down its loan principal, is reimbursed for that contribution, without interest or appreciation and never more than the property's net value at the time of division, unless they waived the right in writing.
 - **Epstein credits:** reimbursement for separate funds used after separation to pay community debts (*In re Marriage of Epstein*, 1979).
 - **Watts charges:** the spouse who used a community asset, such as the house, after separation may owe the community for that use (*In re Marriage of Watts*, 1985).
 
