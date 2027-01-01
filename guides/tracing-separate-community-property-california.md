@@ -5,7 +5,7 @@ Published by LedgerTrail, 2026-12-29
 
 How separate property is traced through commingled accounts, businesses and homes in a California divorce, and what records each method needs.
 
-In California, property acquired during marriage is presumed to be community property (Family Code § 760). A spouse who says an asset is separate has to prove it, usually by tracing it back to a separate source: money owned before marriage, a gift or an inheritance (Family Code § 770). When separate and community money have been mixed for years, tracing is a job for the records.
+In California, property acquired during marriage is presumed to be community property (Family Code § 760). A spouse who says such an asset is separate has to prove it (*See v. See*, 1966; *In re Marriage of Valli*, 2014), usually by tracing it back to a separate source. Separate property includes property owned before marriage, gifts and inheritances (Family Code § 770). When separate and community money have been mixed for years, tracing is a job for the records.
 
 ### Commingled bank accounts
 Two methods are recognized:

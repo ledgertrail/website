@@ -9,7 +9,7 @@ On September 30, 2026, California enacted SB 574, the first state law on how att
 
 ### What the law requires
 - **No delegation.** An attorney may use AI to help with the work but may not hand the practice of law over to it.
-- **Confidentiality.** Confidential or nonpublic personal information generally may not go into a generative AI system unless access is restricted to the attorney and people the attorney authorizes.
+- **Confidentiality.** Confidential, personal identifying and other nonpublic information may not go into a generative AI system unless access to it is restricted to the attorney and people the attorney authorizes who are themselves under obligations to protect its confidentiality (Business and Professions Code § 6068.1(a)(3)(A)).
 - **Verification.** The attorney must take reasonable steps to check AI output, including citations, and correct errors. Filings may not contain citations the responsible attorney has not personally checked (Code of Civil Procedure § 128.7, as amended).
 - **Disclosure.** The attorney must disclose the use of generative AI to the court for documents submitted. The statute does not say exactly how.
 
