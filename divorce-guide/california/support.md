@@ -14,7 +14,7 @@ California uses a statewide guideline formula based on each parent's net disposa
 While the case is open, courts often set temporary spousal support using local guidelines or software. Its purpose is to keep the status quo until judgment.
 
 ### Long-term spousal support
-At judgment, the court weighs the factors in Family Code § 4320: the marital standard of living, each spouse's earning capacity, contributions to the other's career, the ability to pay, the length of the marriage and more. For marriages under ten years, a common guide is support for half the length of the marriage (Family Code § 4320(l)); for longer marriages, there is no set end date (Family Code § 4336).
+At judgment, the court weighs the factors in Family Code § 4320: the marital standard of living, each spouse's earning capacity, contributions to the other's career, the ability to pay, the length of the marriage and more. For marriages under ten years, a common guide is support for half the length of the marriage (Family Code § 4320(l)); for marriages of ten years or more, the court generally keeps jurisdiction over support indefinitely, though it can still end support later (Family Code § 4336).
 
 ### What counts as income
 Income for support is broad: wages, bonuses, commissions, business income, rents, interest, dividends and other regular sources (Family Code § 4058). Courts can also consider earning capacity when a spouse is not working to their ability.

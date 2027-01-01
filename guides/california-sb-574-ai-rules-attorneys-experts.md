@@ -5,7 +5,7 @@ Published by LedgerTrail, 2026-12-30
 
 From January 1, 2027, California attorneys must verify AI output, protect confidential information and disclose AI use to the court. What that means for forensic accounting work.
 
-On September 30, 2026, California enacted SB 574, the first state law on how attorneys use generative AI. It adds Business and Professions Code § 6068.1 and takes effect on January 1, 2027.
+On September 30, 2026, California enacted SB 574, a law on how attorneys use generative AI. It adds Business and Professions Code § 6068.1 and takes effect on January 1, 2027.
 
 ### What the law requires
 - **No delegation.** An attorney may use AI to help with the work but may not hand the practice of law over to it.
