@@ -21,7 +21,7 @@ A divorce becomes financially complex when the assets are hard to see, hard to v
 - **Business valuation expert:** values the business. Often a CPA with a valuation credential.
 - **Real estate appraiser** and, where needed, a pension actuary.
 
-A court can appoint a neutral expert under Evidence Code § 730. Spouses can also retain their own experts. Where one spouse controls the money, the court can order that spouse to pay the other's attorney and expert fees so both sides can be heard (Family Code §§ 2030, 2032).
+A court can appoint a neutral expert under Evidence Code § 730. Spouses can also retain their own experts. Where one spouse has less access to funds and the other is able to pay for both, the court must order that spouse to pay reasonably necessary attorney's fees and costs (Family Code § 2030(a)), in an amount that is just and reasonable (§ 2032(a)). Separately, on a noticed motion made before the hearing on the merits, if the court finds that the case involves complex or substantial issues of fact or law related to property, support, custody or visitation, it may also allocate expert fees between the spouses (§ 2032(d)).
 
 ### Why these cases are expensive
 The work is mostly volume: years of statements across many accounts, business books, loan files and tax returns. Traditional forensic work is billed by the hour, and much of those hours go to reading, keying and reconciling.
